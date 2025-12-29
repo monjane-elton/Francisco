@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Portfólio - Francisco Chichava</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .interface {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        /* Cabeçalho e Menu Mobile */
+        header {
+            padding: 20px 4%;
+            background-color: rgba(0, 0, 0, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header > .interface {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        /* Menu Desktop */
+        .menu-desktop {
+            display: flex;
+        }
+
+        .menu-desktop ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .menu-desktop ul li {
+            padding: 0 20px;
+        }
+
+        .menu-desktop ul li a {
+            color: floralwhite;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .menu-desktop ul li a:hover {
+            color: chartreuse;
+            transform: scale(1.05);
+        }
+
+        /* Menu Mobile */
+        .btn-menu-mobile {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .menu-mobile {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.98);
+            z-index: 1001;
+            padding: 100px 30px 30px;
+            transition: right 0.3s ease;
+        }
+
+        .menu-mobile.active {
+            right: 0;
+        }
+
+        .menu-mobile ul {
+            list-style: none;
+        }
+
+        .menu-mobile ul li {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .menu-mobile ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            display: block;
+            padding: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .menu-mobile ul li a:hover {
+            color: chartreuse;
+        }
+
+        .btn-fechar-menu {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* Botões */
+        .btn-contato button {
+            padding: 12px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            background-color: chartreuse;
+            color: black;
+            border: 0;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-contato button:hover {
+            box-shadow: 0px 0px 8px #00ff08;
+            transform: scale(1.05);
+        }
+
+        /* Topo do Site */
+        section.topo-do-site {
+            padding: 150px 4% 80px;
+            margin-top: 70px;
+        }
+
+        section.topo-do-site .flex {
+            align-items: center;
+            justify-content: center;
+            gap: 90px;
+            flex-wrap: wrap;
+        }
+
+        .txt-topo-site h1 {
+            color: aliceblue;
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .txt-topo-site h1 span {
+            color: chartreuse;
+        }
+
+        .txt-topo-site p {
+            color: aliceblue;
+            margin: 40px 0;
+            font-size: 18px;
+            max-width: 600px;
+        }
+
+        .img-topo-site {
+            position: relative;
+        }
+
+        .img-topo-site img {
+            max-width: 200px;
+            border-radius: 10px;
+            animation: flutuar 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes flutuar {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Especialidades */
+        section.especialidades {
+            padding: 80px 4%;
+            background-color: #111;
+        }
+
+        .titulo {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: floralwhite;
+        }
+
+        .titulo span {
+            color: chartreuse;
+        }
+
+        .especialidades-box {
+            background-color: #222;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 20px;
+            flex: 1;
+            min-width: 300px;
+            transition: 0.3s;
+        }
+
+        .especialidades-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 255, 8, 0.2);
+        }
+
+        /* FORMAÇÕES ACADÊMICAS - LADO A LADO */
+        section.formacoes {
+            padding: 80px 4%;
+            background-color: #000;
+        }
+
+        .formacoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .formacao-box {
+            background-color: #222;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+
+        .formacao-box:hover {
+            transform: translateY(-10px);
+            border-color: chartreuse;
+            box-shadow: 0 10px 25px rgba(0, 255, 8, 0.2);
+        }
+
+        .formacao-icon {
+            font-size: 50px;
+            color: chartreuse;
+            margin-bottom: 20px;
+        }
+
+        .formacao-box h3 {
+            color: chartreuse;
+            font-size: 22px;
+            margin-bottom: 15px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .formacao-box .instituicao {
+            color: #aaa;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .formacao-box .descricao {
+            color: #ccc;
+            font-size: 16px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .formacao-box .periodo {
+            color: #888;
+            font-size: 15px;
+            font-style: italic;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #333;
+            width: 100%;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: #333;
+            color: chartreuse;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .status.concluido {
+            background-color: rgba(127, 255, 0, 0.2);
+            color: chartreuse;
+        }
+
+        .status.andamento {
+            background-color: rgba(255, 165, 0, 0.2);
+            color: orange;
+        }
+
+        /* Sobre */
+        section.sobre {
+            padding: 80px 4%;
+        }
+
+        section.sobre .flex {
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .img-sobre img {
+            max-width: 400px;
+            border-radius: 20px;
+        }
+
+        .txt-sobre h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: floralwhite;
+        }
+
+        .txt-sobre h2 span {
+            color: chartreuse;
+        }
+
+        .txt-sobre p {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #ccc;
+        }
+
+        /* Botões de Redes Sociais */
+        .btn-social {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #222;
+            color: white;
+            font-size: 22px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-social a:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn-social a.instagram:hover {
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            box-shadow: 0 5px 15px rgba(225, 48, 108, 0.4);
+        }
+
+        .btn-social a.linkedin:hover {
+            background-color: #0a66c2;
+            box-shadow: 0 5px 15px rgba(10, 102, 194, 0.4);
+        }
+
+        .btn-social a.email:hover {
+            background-color: chartreuse;
+            color: black;
+            box-shadow: 0 5px 15px rgba(127, 255, 0, 0.4);
+        }
+
+        /* Tooltip para os ícones */
+        .btn-social a {
+            position: relative;
+        }
+
+        .btn-social a::after {
+            content: attr(title);
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .btn-social a:hover::after {
+            opacity: 1;
+        }
+
+        /* SEÇÃO DE PROJETOS */
+        section.projetos {
+            padding: 80px 4%;
+            background-color: #111;
+        }
+
+        .meus-projetos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .projeto-box {
+            background-color: #222;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .projeto-box:hover {
+            transform: translateY(-10px);
+            border-color: chartreuse;
+            box-shadow: 0 15px 30px rgba(0, 255, 8, 0.2);
+        }
+
+        .projeto-img {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .projeto-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .projeto-box:hover .projeto-img img {
+            transform: scale(1.1);
+        }
+
+        .projeto-info {
+            padding: 25px;
+        }
+
+        .projeto-info h3 {
+            color: chartreuse;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .projeto-info p {
+            color: #ccc;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .projeto-link{
+            padding: 7px;
+            color: #000;
+            background-color: #00ff08;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .projeto-link:hover{
+            background-color: wheat;
+        }
+
+        /* FORMULÁRIO DE CONTACTO */
+        section.contato {
+            padding: 80px 4%;
+            background-color: #000;
+        }
+
+        .form-contato {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #222;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: chartreuse;
+            font-size: 16px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: #333;
+            border: 1px solid #444;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: chartreuse;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 15px;
+            background-color: chartreuse;
+            color: black;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-enviar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 8, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 4%;
+            text-align: center;
+            background-color: #111;
+            border-top: 1px solid #333;
+        }
+
+        footer p {
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        footer .copy {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 1024px) {
+            .menu-desktop {
+                display: none;
+            }
+            
+            .btn-menu-mobile {
+                display: block;
+            }
+            
+            .btn-contato {
+                display: none;
+            }
+            
+            .txt-topo-site h1 {
+                font-size: 36px;
+            }
+            
+            .img-topo-site img {
+                max-width: 250px;
+            }
+            
+            .formacoes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .txt-topo-site h1 {
+                font-size: 32px;
+            }
+            
+            .img-topo-site img {
+                max-width: 200px;
+            }
+            
+            section.topo-do-site .flex {
+                gap: 40px;
+            }
+            
+            .especialidades-box {
+                min-width: 100%;
+            }
+            
+            .btn-social {
+                justify-content: center;
+            }
+            
+            .meus-projetos {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            .form-contato {
+                padding: 30px 20px;
+            }
+            
+            .formacoes-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .formacao-box {
+                padding: 25px;
+            }
+            
+            .formacao-box h3 {
+                font-size: 20px;
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .txt-topo-site h1 {
+                font-size: 28px;
+            }
+            
+            .btn-social a {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+            
+            .img-sobre img {
+                max-width: 100%;
+            }
+            
+            .meus-projetos {
+                grid-template-columns: 1fr;
+            }
+            
+            .projeto-img {
+                height: 200px;
+            }
+            
+            .logo img {
+                height: 40px;
+            }
+            
+            .formacao-icon {
+                font-size: 40px;
+            }
+            
+            .formacao-box h3 {
+                font-size: 18px;
+            }
+        }
+
+        /* Espaçamento para o conteúdo não ficar atrás do header fixo */
+        main {
+            padding-top: 70px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="interface">
+            <div class="logo">
+                <a href="#">
+                    <img src="IMG_20250302_213055_698 (1).webp" alt="Logo Francisco Chichava">
+                </a>
+            </div>
+            
+            <!-- Menu Desktop -->
+            <nav class="menu-desktop">
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#especialidades">Especialidades</a></li>
+                    <li><a href="#formacoes">Formações</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#contato">Contacto</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Botão Menu Mobile -->
+            <button class="btn-menu-mobile" id="btnMenuMobile">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Menu Mobile -->
+        <div class="menu-mobile" id="menuMobile">
+            <button class="btn-fechar-menu" id="btnFecharMenu">
+                <i class="fas fa-times"></i>
+            </button>
+            <ul>
+                <li><a href="#inicio" class="menu-link">Início</a></li>
+                <li><a href="#especialidades" class="menu-link">Especialidades</a></li>
+                <li><a href="#formacoes" class="menu-link">Formações</a></li>
+                <li><a href="#sobre" class="menu-link">Sobre</a></li>
+                <li><a href="#projetos" class="menu-link">Projetos</a></li>
+                <li><a href="#contato" class="menu-link">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+    
+    <main>
+        <section class="topo-do-site" id="inicio">
+            <div class="interface">
+                <div class="flex">
+                    <div class="txt-topo-site">
+                        <h1>A ponte entre o conceito e a execução<span>.</span></h1>
+                        <p>No mundo digital, uma ideia é apenas um esboço abstrato até que a lógica a traga à vida. Ser a ponte entre o conceito e a execução significa traduzir requisitos complexos em linhas de código limpas e eficientes.</p>
+                        <div class="btn-contato">
+                            <a href="tel:+25884185715">
+                                <button>Entre em contacto</button>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="img-topo-site">
+                        <img src="Foto.jpg" alt="Francisco Tomás Chichava">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="especialidades" id="especialidades">
+            <div class="interface">
+                <h2 class="titulo">Minhas <span>Especialidades</span></h2>
+                <div class="flex">
+                    <div class="especialidades-box">
+                        <h3>Redes e Conectividade</h3>
+                        <p>Configurar e gerenciar redes locais (LAN) e conexões de internet. Resolver problemas de conectividade e segurança de rede.</p>
+                    </div>
+                    <div class="especialidades-box">
+                        <h3>Criação de páginas Web</h3>
+                        <p>Criação de páginas web para vários fins e aplicações, com design responsivo e funcionalidades modernas.</p>
+                    </div>
+                    <div class="especialidades-box">
+                        <h3>Resolução de problemas de hardware</h3>
+                        <p>Diagnosticar e reparar problemas de hardware, como falhas de disco rígido, problemas de memória RAM, etc. Realizar manutenção preventiva e corretiva em equipamentos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="formacoes" id="formacoes">
+            <div class="interface">
+                <h2 class="titulo">Minhas <span>Formações</span></h2>
+                <div class="formacoes-grid">
+                    
+                    <!-- Formação 1: Mecânica -->
+                    <div class="formacao-box">
+                        <div class="formacao-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Mecânica Auto e Industrial</h3>
+                        <p class="instituicao">UNITEC</p>
+                        <p class="descricao">Curso técnico de mecânica automóvel e industrial com duração de 6 meses</p>
+                        <p class="periodo">Duração: 6 meses</p>
+                        <span class="status concluido">Concluído</span>
+                    </div>
+                    
+                    <!-- Formação 2: Eletricidade -->
+                    <div class="formacao-box">
+                        <div class="formacao-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>CV3 em Eletricidade Industrial</h3>
+                        <p class="instituicao">ITC</p>
+                        <p class="descricao">Curso profissionalizante em eletricidade industrial nível CV3</p>
+                        <p class="periodo">Curso profissionalizante</p>
+                        <span class="status concluido">Concluído</span>
+                    </div>
+                    
+                    <!-- Formação 3: 10ª Classe -->
+                    <div class="formacao-box">
+                        <div class="formacao-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>10ª Classe</h3>
+                        <p class="instituicao">Escola Secundária da Zona Verde</p>
+                        <p class="descricao">Ensino secundário completo - 10ª classe</p>
+                        <p class="periodo">Ensino Secundário</p>
+                        <span class="status concluido">Concluído</span>
+                    </div>
+                    
+                    <!-- Formação 4: Suporte Informático -->
+                    <div class="formacao-box">
+                        <div class="formacao-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>Suporte Informático</h3>
+                        <p class="instituicao">ITC</p>
+                        <p class="descricao">Curso técnico de Suporte Informático com especialização em administração de sistemas de redes</p>
+                        <p class="periodo">Curso Técnico</p>
+                        <span class="status andamento">Em andamento</span>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <section class="sobre" id="sobre">
+            <div class="interface">
+                <div class="flex">
+                    <div class="img-sobre">
+                        <img src="IMG_20250302_213055_698 (1).webp" alt="Francisco Tomás Chichava">
+                    </div>
+                    <div class="txt-sobre">
+                        <h2><span>Muito prazer,</span> sou Francisco Tomás Chichava.</h2>
+                        <p>Moçambicano, natural de Maputo, residente do bairro Polana Caniço "A", rua Cardoso, quarteirão 35, casa número 94.</p>
+                        <p>Sou técnico de Suporte Informático especializado em administração de sistemas de redes formado pelo instituto de transportes e comunicações, localizada perto da rotunda da Toyota. Gosto muito de tecnologia e de ver pessoas a se comunicarem, razão pela qual decidi me formar em Suporte Informático e especializar em administração de sistemas de redes.</p>
+                        <p>Para além da minha formação no ITC fiz a certificação de CCST da Cisco e sysop admin da AWS.</p>
+                        
+                       
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="projetos" id="projetos">
+            <div class="interface">
+                <h2 class="titulo">Meus <span>Projetos</span></h2>
+                <div class="meus-projetos">
+                    
+                    <div class="projeto-box">
+                        <div class="projeto-img">
+                            <img src="Projecto de redes.png" alt="Projeto 1">
+                        </div>
+                        <div class="projeto-info">
+                            <h3>Implementação de Rede Empresarial</h3>
+                            <p>Configuração completa de rede local para empresa de médio porte, incluindo switchs, roteadores e políticas de segurança.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="projeto-box">
+                        <div class="projeto-img">
+                            <img src="Projecto de site.jpg" alt="Projeto 2">
+                        </div>
+                        <div class="projeto-info">
+                            <h3>Criação de páginas web</h3>
+                            <p>Criação de páginas web para empresas, pessoas singulares assim como também para outro tipo de clientes.</p>
+                            <a href="https://sites.google.com/view/autoragaf/p%C3%A1gina-inicial" 
+                               class="projeto-link" 
+                               target="_blank">
+                                Ver Projetos <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="projeto-box">
+                        <div class="projeto-img">
+                            <img src="Reparação de hardware.jpeg" alt="Projeto 3">
+                        </div>
+                        <div class="projeto-info">
+                            <h3>Manutenção de Hardware</h3>
+                            <p>Serviços de diagnóstico e reparação de equipamentos informáticos para diversas empresas em Maputo.</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <section class="contato" id="contato">
+            <div class="interface">
+                <h2 class="titulo">Entre em <span>Contacto</span></h2>
+                <form class="form-contato" id="formContacto">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assunto">Assunto *</label>
+                        <input type="text" id="assunto" name="assunto" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem *</label>
+                        <textarea id="mensagem" name="mensagem" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="interface">
+            <p>Entre em contato para colaborações ou oportunidades</p>
+            <div class="btn-social">
+                <a href="https://www.instagram.com/franciscotomaschichava?igsh=MWtjN2ZkeGs2a3Vtbw=" 
+                   class="instagram" 
+                   title="Instagram" 
+                   target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://linkedin.com/in/francisco-tomás-chichava" 
+                   class="linkedin" 
+                   title="LinkedIn" 
+                   target="_blank">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="mailto:Franciscochichava21@gmail.com" 
+                   class="email" 
+                   title="Enviar E-mail">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            <p class="copy">© 2024 Francisco Tomás Chichava. Todos os direitos reservados.</p>
+            <p>Telefone: <a href="tel:+25884185715" style="color: chartreuse;">+258 84 185 715</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Mobile
+        const btnMenuMobile = document.getElementById('btnMenuMobile');
+        const btnFecharMenu = document.getElementById('btnFecharMenu');
+        const menuMobile = document.getElementById('menuMobile');
+        const menuLinks = document.querySelectorAll('.menu-link');
+        
+        // Abrir menu
+        btnMenuMobile.addEventListener('click', function() {
+            menuMobile.classList.add('active');
+        });
+        
+        // Fechar menu
+        btnFecharMenu.addEventListener('click', function() {
+            menuMobile.classList.remove('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                menuMobile.classList.remove('active');
+            });
+        });
+        
+        // Formulário de Contacto
+        const formContacto = document.getElementById('formContacto');
+        
+        formContacto.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Coletar dados do formulário
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const telefone = document.getElementById('telefone').value;
+            const assunto = document.getElementById('assunto').value;
+            const mensagem = document.getElementById('mensagem').value;
+            
+            // Criar link mailto
+            const corpoEmail = `Nome: ${nome}%0D%0AEmail: ${email}%0D%0ATelefone: ${telefone}%0D%0A%0D%0AMensagem:%0D%0A${mensagem}`;
+            
+            const linkMailto = `mailto:Franciscochichava21@gmail.com?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpoEmail)}`;
+            
+            // Tentar abrir cliente de e-mail
+            window.location.href = linkMailto;
+            
+            // Feedback visual
+            alert('Obrigado! Seu e-mail será aberto para envio. Caso não abra automaticamente, envie para: Franciscochichava21@gmail.com');
+            
+            // Limpar formulário
+            formContacto.reset();
+        });
+        
+        // Suavizar scroll para links âncora
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
